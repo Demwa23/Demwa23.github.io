@@ -34,7 +34,7 @@ nav .links a{color:var(--mute);text-decoration:none;padding:10px 12px;white-spac
 nav .links a:hover{color:var(--ink)}
 @media(max-width:560px){nav b{display:none}}
 </style>
-<nav><div class="wrap"><b>Dennis</b><div class="links">
+<nav><div class="wrap"><b>Denis Njeru</b><div class="links">
 <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
 </div></div></nav>
 
@@ -51,10 +51,10 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <header class="hero"><div class="wrap">
 <div>
-<h1>Hi, I'm <strong>Dennis</strong>.<br>I turn farm data into decisions.</h1>
+<h1>Hi, I'm <strong>Denis</strong>.<br>I turn farm data into decisions.</h1>
 <p class="lead">Senior Data Analyst in flower export. I build the dashboards, reports and Google Apps Script tools that run day-to-day operations.</p>
 <div class="cta"><a class="btn solid" href="#projects">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
-<p class="meta">Meru, Kenya · Python · SQL · R · Power BI · Excel · Apps Script</p>
+<p class="meta">Nairobi, Kenya · Python · SQL · R · Power BI · Excel · Apps Script</p>
 </div>
 <svg class="art" viewBox="0 0 560 420" role="img" aria-label="Illustration of a dashboard with a rising line chart and bar chart">
 <rect x="0" y="0" width="560" height="420" rx="28" fill="#24152b"/>
@@ -88,7 +88,7 @@ nav .links a:hover{color:var(--ink)}
 <p>I care about plain-language reporting: the best analysis is the one a busy director understands in thirty seconds.</p>
 <div class="stats">
 <div>3+<span>years in analytics</span></div>
-<div>10+<span>operations apps built</span></div>
+<div>13<span>operations apps built</span></div>
 <div>2<span>farms on my systems</span></div>
 </div>
 </div>
@@ -103,12 +103,26 @@ nav .links a:hover{color:var(--ink)}
 .card dt{font-size:13px;color:var(--rose);font-weight:600}
 .card dd{margin:0;color:var(--mute);font-size:15px}
 .card .res{color:var(--ink)}
-.card .links{margin-top:auto;padding-top:8px;display:flex;gap:18px;font-size:15px;font-weight:500}
-.note{color:var(--dusk);font-size:14px;margin:-12px 0 28px}
+.card .st{align-self:flex-start;font-size:12px;font-weight:600;color:#1a0f1f;background:var(--rose);border-radius:999px;padding:2px 10px}
+.note{color:var(--dusk);font-size:14px;margin:-12px 0 24px;max-width:70ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:0 0 32px;padding:22px;border:1px solid var(--line);border-radius:20px}
+.how b{display:block;color:var(--rose);font-size:14px;margin-bottom:4px}
+.how span{color:var(--mute);font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#1a0f1f}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 <section id="projects"><div class="wrap">
-<h2>Featured projects</h2>
-<p class="note">Company tools are shown with anonymised data. Add your own results and links where marked.</p>
+<h2>Projects</h2>
+<p class="note">Systems I designed and built for a two-farm flower export business. They run on internal company data, so they are described here rather than linked. Demos are available on request.</p>
+<div class="how">
+<div><b>Secure logins</b><span>Hashed passwords (SHA-256 / HMAC) and role-based access</span></div>
+<div><b>Safe saving</b><span>Locked writes so two users never overwrite each other</span></div>
+<div><b>Plain-language reports</b><span>Excel and PDF exports written for non-technical managers</span></div>
+<div><b>Built on Google Sheets</b><span>Free to run, easy for staff to adopt</span></div>
+</div>
+<div class="filters" id="filters"></div>
 <div class="grid" id="cards"></div>
 </div></section>
 
@@ -166,15 +180,34 @@ footer{padding:28px 0;color:var(--dusk);font-size:14px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=[
-{t:'Farm operations app suite',g:'Google Apps Script · Google Sheets · JavaScript',p:'Stock, grading, crop planning and safety records lived in scattered spreadsheets and paper forms.',a:'Built 10+ connected web apps (cold room and warm room stock, QC grading, crop master plan, PPE, fleet, daily production) with secure logins, locked writes and Excel/PDF reports.',r:'Add your result: e.g. hours saved per week or forms replaced.'},
-{t:'Stock traceability and history report',g:'Apps Script · data modelling',p:'Managers could not see what stock was on hand on a past date.',a:'Designed a batch key (harvest date, block, crop, variety, stem type, phase) and a report that rebuilds stock as of any past day, week or month.',r:'Add your result: e.g. stock discrepancies caught.'},
-{t:'Weekly grading and rejection report',g:'Excel · Google Sheets · QUERY · INDEX/MATCH',p:'Management needed a quick weekly view of quality against the 5% rejection target.',a:'Built a dashboard with red/amber/green status, top-3 rejection causes per crop and an action plan, written in plain language.',r:'Add your result: e.g. rejection rate trend after rollout.'},
-{t:'Crop yield and price prediction',g:'Python · R · regression',p:'Smallholder programmes needed forecasts of yields and market prices.',a:'Built prediction models at ACDI/VOCA. Rebuild a public version here with open data (e.g. FAOSTAT or KNBS) and link the notebook.',r:'Add your result: model accuracy on test data.'},
-{t:'Flower export sales dashboard',g:'Power BI · DAX',p:'Show sales by crop, market and year at a glance.',a:'Crop × market × year matrices with heat-map formatting, rebuilt on dummy data so it can be shared publicly.',r:'Add your link: Power BI public report or screenshots.'},
-{t:'SQL business analysis',g:'SQL · PostgreSQL or SQLite',p:'Answer real business questions from raw tables.',a:'Pick a public dataset, write the queries (joins, window functions, CTEs) and summarise the answers in a README.',r:'Add your link: GitHub repository.'}
+{c:'Operations apps',t:'Cold room stock management',g:'Google Apps Script · Google Sheets',p:'Cold room stock across 120+ farm blocks was hard to track and report on.',a:'Web app for stock in and out with searchable block pickers, reliable logins, and a stock report that rebuilds what was on hand on any past day, week or month, with Excel and PDF export.'},
+{c:'Operations apps',t:'Warm room stock management',g:'Google Apps Script · data modelling',p:'Flowers moving through the warm room needed full batch traceability.',a:'Tracks every movement against a 7-part batch key (harvest date, grading date, block, crop, variety, stem type, phase). Fixed date and data-corruption bugs and added caching for speed.'},
+{c:'Operations apps',t:'QC grading traceability',g:'Google Apps Script · single-page app',p:'Quality control needed a clear record of passed and rejected stems.',a:'Records where passed stems are shipped and why stems were rejected, and reports the rejection rate against the 5% target in plain language.'},
+{c:'Operations apps',t:'Crop activity master plan',g:'Google Apps Script · planning',p:'Farm planning lived in a hard-to-maintain Excel Gantt chart.',a:'Replaced it with a 19-file planning app: crop cycles per variety and block with their own area and planting dates, planned week by week on the farm calendar.'},
+{c:'Operations apps',t:'Daily production tracker',g:'Google Apps Script · reporting',p:'Daily field activity was logged through a manual Google Form.',a:'Purpose-built entry app for each production unit with automatic planting weeks, plus summary reports by unit, crop, block and variety, and a block-by-block labour report.'},
+{c:'Operations apps',t:'Fleet management',g:'Google Apps Script · role-based access',p:'Vehicle logs, fuel and maintenance were tracked separately by hand.',a:'Daily vehicle logs, diesel and petrol stock, maintenance and inventory in one app, with admin roles, audited stock corrections and a weekly fuel consumption report.'},
+{c:'Operations apps',t:'PPE management',g:'Google Apps Script · inventory',p:'Protective equipment stock and its condition were not tracked.',a:'24-file app tracking PPE stock by condition, with support for both tagged and untagged items.'},
+{c:'Operations apps',t:'Bouquet monitoring',g:'Google Apps Script · traceability',p:'Bouquet receiving had no confirmation step or traceability.',a:'Receiving-confirmation app built on top of the existing bouquet sheet without changing its columns, with bulk loading of block, crop and variety master data.'},
+{c:'Operations apps',t:'Daily irrigation suction report',g:'Google Apps Script · reporting',p:'Daily soil-solution EC readings needed a quick view of which blocks were off target.',a:'Compares actual against target EC per crop stage and shows each reading as a colour rating, with an Excel download.'},
+{c:'Operations apps',t:'Crop management system',g:'Google Apps Script · dashboard',p:'Crop projections and field rejects were captured in scattered sheets.',a:'Entry by unit, block, crop and variety with a daily dashboard.'},
+{c:'Operations apps',t:'Agricultural scouting system',g:'Google Apps Script',p:'Pest and disease scouting results were recorded on paper and in loose sheets.',a:'Built and refined a scouting app so field scouting findings are captured in one place and reported on.'},
+{c:'Operations apps',t:'Employee scorecard portal',g:'Google Apps Script',p:'Staff performance scores were tracked in scattered spreadsheets.',a:'Built and refined an employee portal for tracking scorecards.'},
+{c:'Operations apps',s:'In progress',t:'Sales traceability, packlists and invoices',g:'Google Apps Script · Google Drive · email',p:'Sales across auction, direct and local markets were tracked by hand, with packlists and invoices built manually in Excel.',a:'Records sales for two companies, generates packlists and invoices as PDFs, emails them to clients, and reads past shipment history directly for reports. No sale can be saved without pricing.'},
+{c:'Reports & dashboards',t:'Weekly growers report',g:'Excel · INDEX/MATCH · conditional formatting',p:'Management needed a one-glance weekly view of farm performance.',a:'Workbook with a dashboard, red/amber/green status, the top three rejection causes per crop and an action plan.'},
+{c:'Reports & dashboards',t:'Shipment and availability analysis',g:'Excel · SUMIFS · charts',p:'Shipment and flower availability data from two farms was hard to compare.',a:'Crop × market × year summaries with heat maps and charts, plus a combined availability view across both farms.'},
+{c:'Reports & dashboards',t:'Grading backlog dashboard',g:'Google Sheets · QUERY · SUMPRODUCT',p:'Nobody could see how many harvested stems were still waiting to be graded.',a:'Live dashboard tracking ungraded stems across production, grading and discard records, broken down by crop.'},
+{c:'Analytics & IT',t:'Crop yield and market price prediction',g:'Python · R · regression',p:'Agricultural programmes needed forecasts of yields and market prices.',a:'Built prediction models during my work with ACDI/VOCA.'},
+{c:'Analytics & IT',t:'Company Wi-Fi network administration',g:'UniFi OS Server · networking',p:'The farm network needed central management.',a:'Run a self-hosted UniFi OS Server managing the company Wi-Fi networks.'}
 ];
-document.getElementById('cards').innerHTML=P.map(x=>`<article class="card"><h3>${esc(x.t)}</h3><div class="tag">${esc(x.g)}</div><dl><dt>Problem</dt><dd>${esc(x.p)}</dd><dt>What I did</dt><dd>${esc(x.a)}</dd><dt>Result</dt><dd class="res">${esc(x.r)}</dd></dl><div class="links"><a href="#">View project</a><a href="#">Code</a></div></article>`).join('');
-const S=[['Analysis','Python (pandas)','R','SQL','Statistics','Forecasting'],['Reporting','Power BI','Advanced Excel','Google Sheets','Looker Studio','Plain-language reports'],['Automation','Google Apps Script','JavaScript','HTML/CSS','Web apps on Sheets'],['Domain','Flower export','Agricultural operations','Quality control','Stock traceability']];
+const cats=['All',...new Set(P.map(x=>x.c))];
+const fEl=document.getElementById('filters'),cEl=document.getElementById('cards');
+const draw=cat=>{
+cEl.innerHTML=P.filter(x=>cat==='All'||x.c===cat).map(x=>`<article class="card">${x.s?`<span class="st">${esc(x.s)}</span>`:''}<h3>${esc(x.t)}</h3><div class="tag">${esc(x.g)}</div><dl><dt>Problem</dt><dd>${esc(x.p)}</dd><dt>What I built</dt><dd class="res">${esc(x.a)}</dd></dl></article>`).join('');
+fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} (${c==='All'?P.length:P.filter(x=>x.c===c).length})</button>`).join('');
+};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
+draw('All');
+const S=[['Analysis','Python (pandas)','R','SQL','Statistics','Forecasting'],['Reporting','Power BI','Advanced Excel','Google Sheets','Looker Studio','Plain-language reports'],['Automation','Google Apps Script','JavaScript','HTML/CSS','Web apps on Sheets'],['IT','Network administration (UniFi)','Role-based access','Secure logins'],['Domain','Flower export','Agricultural operations','Quality control','Stock traceability']];
 document.getElementById('sk').innerHTML=S.map(([h,...i])=>`<div><h3>${esc(h)}</h3><ul>${i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 const J=[
 ['Current','Senior Data Analyst','SandPro Growers Ltd','Lead analytics and build the Google Apps Script tools behind stock, grading, planning, fleet and sales for two farms.'],
