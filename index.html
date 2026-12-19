@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Denis Njeru — Data Analyst portfolio</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a data analyst and business systems builder. Visitors open detailed project case studies with workflow diagrams, read the services offered to businesses, browse skills and work history, and send an enquiry by WhatsApp or email. Deep green design with rose flower accents. Also called a resume site, consultant website or CV page.">
-<meta name="description" content="Denis Njeru — Data Analyst in Kenya. Dashboards, reporting, forecasting and custom Google Apps Script business systems.">
+<meta name="description" content="Denis Njeru — Data Analyst in Kenya. Dashboards, reporting, forecasting, custom business systems, and website and portfolio design.">
 <meta property="og:title" content="Denis Njeru — Data Analyst · Business Intelligence · Business Systems Developer">
 <meta property="og:description" content="Case studies of real business systems: stock control, quality traceability, crop planning, fleet and sales.">
 <meta property="og:type" content="website">
@@ -192,7 +192,7 @@ dialog::backdrop{background:rgba(8,30,23,.7);backdrop-filter:blur(3px)}
 <dialog id="cs" aria-labelledby="csTitle"></dialog>
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .sv{border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .15s}
 .sv:hover{border-color:var(--rose)}
 .sv .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--roseSoft);color:var(--roseDeep);margin-bottom:16px}
@@ -204,8 +204,8 @@ dialog::backdrop{background:rgba(8,30,23,.7);backdrop-filter:blur(3px)}
 </style>
 <section id="services"><div class="wrap">
 <p class="kicker">Services</p>
-<h2 class="title">Three ways I help businesses</h2>
-<p class="intro">Available for consulting and freelance projects, remote or in Kenya. Each pillar is something I already do in a working business.</p>
+<h2 class="title">How I help businesses and professionals</h2>
+<p class="intro">Available for consulting and freelance projects, remote or in Kenya. Every service below is something I already deliver.</p>
 <div class="svc" id="svc"></div>
 <div class="svcta"><a class="btn dark" href="#contact">Discuss a project</a><span>Tell me the problem; I'll suggest the simplest system that solves it.</span></div>
 </div></section>
@@ -339,6 +339,7 @@ footer .soc svg{width:20px;height:20px}
 <option>Business intelligence and dashboards</option>
 <option>Business automation</option>
 <option>A custom business application</option>
+<option>A website or online portfolio</option>
 <option>Data analytics or research</option>
 <option>Something else</option>
 </select></label>
@@ -377,7 +378,8 @@ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
 app:'<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M7 13h4M7 17h8"/>',
 bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-stat:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'
+stat:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 };
 
 /* ---------- Case studies ---------- */
@@ -453,7 +455,8 @@ addEventListener('hashchange',fromHash);fromHash();
 const SV=[
 ['chart','Data analytics & business intelligence','Statistical analysis, forecasting, dashboards and management reports that put the key number in front of the right person, in plain language.','Weekly growers report · backlog dashboard · BSc Statistics'],
 ['bolt','Business process automation','Automating repetitive processes, data capture and reporting so staff stop re-typing the same data and reports arrive on time.','Production tracker replaced a manual form; one-click Excel and PDF reports'],
-['app','Business application development','Internal information systems for stock, quality, planning, fleet and sales, with secure logins and audit trails, built on tools you already use.','12 apps in daily use across two farms']
+['app','Business application development','Internal information systems for stock, quality, planning, fleet and sales, with secure logins and audit trails, built on tools you already use.','12 apps in daily use across two farms'],
+['web','Websites & portfolios','Modern, mobile-friendly websites for businesses, and online portfolios for job seekers, professionals and freelancers, with contact buttons, CV download and everything set up and online for you.','This website, designed and built by me']
 ];
 $('svc').innerHTML=SV.map(([i,t,d,e])=>`<div class="sv"><div class="ic">${svg(IC[i])}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><small>Proof: ${esc(e)}</small></div>`).join('');
 
@@ -505,7 +508,7 @@ $('sk').innerHTML=S.map(([h,l,e])=>`<div class="skc"><h3><i></i>${esc(h)}</h3><u
 const J=[
 ['Current','Senior Data Analyst','SandPro Growers Ltd','Lead analytics and build the business systems for a two-farm flower exporter.',
 ['Built 12 Google Apps Script business apps now in daily use, with a 13th (sales and invoicing) in progress','Replaced an Excel Gantt chart with a week-by-week crop master plan and team audits','Replaced a manual Google Form with a purpose-built daily production tracker','Write the weekly reports management uses, in plain language against agreed targets','Administer the company Wi-Fi network on a self-hosted UniFi OS Server']],
-['Ongoing','Freelance Data Consultant and AI Evaluator','Independent · AI EVALUATOR','Analysis projects for clients, plus evaluating and annotating AI model output.',[]],
+['Ongoing','Freelance Data Consultant and AI Evaluator','Independent · Handshake AI','Analysis projects for clients, plus evaluating and annotating AI model output.',[]],
 ['Earlier','Data Clerk','ACDI/VOCA · Feed the Future Kenya Livestock Market Systems','Managed programme data for a USAID-funded programme strengthening livestock markets, cooperatives, water access and county-level planning across Garissa, Isiolo, Marsabit, Samburu, Turkana and Wajir.',[]]
 ];
 $('tl').innerHTML=J.map(([w,t,o,d,a],i)=>`<div class="job${i===0?' now':''}"><div class="when">${esc(w)}</div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p>${a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
