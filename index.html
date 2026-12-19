@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denis Njeru — Data Analyst portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a data analyst and business systems builder. Visitors open detailed project case studies with workflow diagrams, read the services offered to businesses, browse skills and work history, and send an enquiry by WhatsApp or email. Deep green design with rose flower accents. Also called a resume site, consultant website or CV page.">
+<meta name="description" content="Denis Njeru — Data Analyst in Kenya. Dashboards, reporting, forecasting, custom business systems, and website and portfolio design.">
+<meta property="og:title" content="Denis Njeru — Data Analyst · Business Intelligence · Business Systems Developer">
+<meta property="og:description" content="Case studies of real business systems: stock control, quality traceability, crop planning, fleet and sales.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://demwa23.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c3a2d'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ff6f86' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0c3a2d;--green2:#124a3a;--ink:#13201b;--mute:#566660;--line:#e2e8e4;--soft:#f3f6f4;--rose:#ff6f86;--roseDeep:#c22d4b;--roseSoft:#ffe3e8;--white:#fff;--h:Manrope,Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--h);line-height:1.1;margin:0;letter-spacing:-.015em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(64px,9vw,112px) 0}
+.kicker{color:var(--rose);font-weight:600;font-size:15px;margin:0 0 10px}
+.title{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin-bottom:14px}
+.intro{color:var(--mute);font-size:18px;max-width:62ch;margin:0 0 40px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn.rose{background:var(--rose);color:#fff;box-shadow:0 8px 24px -8px rgba(255,111,134,.7)}
+.btn.line{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn.line:hover{background:rgba(255,255,255,.08)}
+.btn.white{background:#fff;color:var(--green)}
+.btn.dark{background:var(--green);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(12,58,45,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--h);font-weight:800;font-size:18px}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--rose);font-style:normal;font-size:15px}
+.links{display:flex;align-items:center;gap:2px}
+.links a{color:#cfe0d8;text-decoration:none;padding:10px 12px;white-space:nowrap;font-size:15px;font-weight:500;border-radius:8px}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.links a.cta{background:var(--rose);color:#fff;margin-left:6px}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.menu svg{width:22px;height:22px}
+@media(max-width:820px){
+.menu{display:grid;place-items:center}
+.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--green);padding:8px 16px 16px;border-bottom:1px solid rgba(255,255,255,.1);display:none}
+.links.open{display:flex}
+.links a{padding:14px 12px;font-size:16px}
+.links a.cta{margin:8px 0 0;text-align:center}
+}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>DN</i><span>Denis Njeru</span></a>
+<button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="links" id="links"><a href="#case-studies">Case studies</a><a href="#services">Services</a><a href="#projects">All projects</a><a href="#experience">Experience</a><a class="cta" href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-size:14px;color:#d9e8e1}
+.badge b{width:8px;height:8px;border-radius:50%;background:#5ee39a;box-shadow:0 0 0 4px rgba(94,227,154,.2)}
+.hero h1{font-size:clamp(40px,6vw,70px);font-weight:800;margin:22px 0 12px}
+.tagline{font-family:var(--h);font-weight:700;font-size:clamp(18px,2vw,22px);color:var(--rose);margin:0 0 16px}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#cfe0d8;max-width:44ch;margin:0 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,44px);margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.nums div{font-family:var(--h);font-size:clamp(30px,3.4vw,40px);font-weight:800;line-height:1}
+.nums span{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:#a9c4b8;margin-top:8px}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="badge"><b></b>Open to roles and consulting projects</span>
+<h1>Denis Njeru</h1>
+<p class="tagline">Data Analyst · Business Intelligence · Business Systems Developer</p>
+<p class="lead">I analyse business operations, automate processes and develop information systems that help organisations make better decisions.</p>
+<div class="cta">
+<a class="btn rose" href="#case-studies">View case studies</a>
+<a class="btn line" href="#contact">Work with me</a>
+</div>
+<div class="nums">
+<div>3+<span>years in data work</span></div>
+<div>12<span>business apps in daily use</span></div>
+<div>1<span>sales system in progress</span></div>
+</div>
+</div>
+<svg class="art" viewBox="0 0 560 460" role="img" aria-label="Illustration of a dashboard card where the bars of a chart are flower stems topped with blooms">
+<defs><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f6f4"/></linearGradient></defs>
+<rect x="20" y="20" width="520" height="420" rx="28" fill="url(#card)"/>
+<circle cx="56" cy="56" r="6" fill="#ff6f86"/><circle cx="76" cy="56" r="6" fill="#f2c14e"/><circle cx="96" cy="56" r="6" fill="#5ee39a"/>
+<text x="56" y="104" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="22" fill="#13201b">Stems graded per week</text>
+<text x="56" y="128" font-family="Inter,sans-serif" font-size="14" fill="#566660">Quality passed vs. rejection target</text>
+<g stroke="#e2e8e4"><line x1="56" y1="200" x2="508" y2="200"/><line x1="56" y1="270" x2="508" y2="270"/><line x1="56" y1="340" x2="508" y2="340"/><line x1="56" y1="400" x2="508" y2="400"/></g>
+<g stroke="#124a3a" stroke-width="5" stroke-linecap="round"><line x1="96" y1="400" x2="96" y2="300"/><line x1="160" y1="400" x2="160" y2="268"/><line x1="224" y1="400" x2="224" y2="284"/><line x1="288" y1="400" x2="288" y2="236"/><line x1="352" y1="400" x2="352" y2="252"/><line x1="416" y1="400" x2="416" y2="208"/><line x1="472" y1="400" x2="472" y2="186"/></g>
+<g fill="#5aa37f"><ellipse cx="88" cy="350" rx="10" ry="5" transform="rotate(-30 88 350)"/><ellipse cx="232" cy="330" rx="10" ry="5" transform="rotate(30 232 330)"/><ellipse cx="344" cy="318" rx="10" ry="5" transform="rotate(-30 344 318)"/><ellipse cx="480" cy="300" rx="10" ry="5" transform="rotate(30 480 300)"/></g>
+<g fill="#ff6f86"><circle cx="96" cy="294" r="13"/><circle cx="160" cy="262" r="13"/><circle cx="224" cy="278" r="13"/><circle cx="288" cy="230" r="13"/><circle cx="352" cy="246" r="13"/><circle cx="416" cy="202" r="13"/></g>
+<circle cx="472" cy="180" r="16" fill="#c22d4b"/><circle cx="472" cy="180" r="6" fill="#ffe3e8"/>
+<g fill="#ffe3e8"><circle cx="96" cy="294" r="5"/><circle cx="160" cy="262" r="5"/><circle cx="224" cy="278" r="5"/><circle cx="288" cy="230" r="5"/><circle cx="352" cy="246" r="5"/><circle cx="416" cy="202" r="5"/></g>
+<text x="56" y="424" font-family="Inter,sans-serif" font-size="12" fill="#8a9a93">Illustration only, not company figures</text>
+</svg>
+</div></header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px);align-items:start}
+.about p{font-size:17px;color:var(--mute);margin:0 0 16px;max-width:62ch}
+.about p.big{font-size:21px;color:var(--ink);font-family:var(--h);font-weight:700;line-height:1.45}
+.diff{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.diff li{background:var(--soft);border-radius:12px;padding:12px 16px;font-weight:500;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.diff li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--rose);margin-top:7px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about"><div class="wrap">
+<div><p class="kicker">About me</p><h2 class="title">An analyst who builds the tools the analysis needs.</h2></div>
+<div>
+<p class="big">Most analysts report on the data they are given. I also build the systems that capture it correctly in the first place.</p>
+<p>I'm a statistician (BSc Statistics, Laikipia University) and Senior Data Analyst at SandPro Growers, a Kenyan flower exporter, where I design the web apps that run stock, quality, planning, fleet and sales, and write the weekly reports management decides on. Before that I was a data clerk at ACDI/VOCA on the Feed the Future Kenya Livestock Market Systems programme.</p>
+<p>I write for busy decision-makers: plain language, the number that matters first.</p>
+<ul class="diff">
+<li>Statistical and analytical thinking</li>
+<li>Understanding of real business operations</li>
+<li>Custom business applications</li>
+<li>Process and report automation</li>
+<li>Operational data turned into management decisions</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.cases{background:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.fcard{grid-column:span 2;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
+.fcard:nth-child(-n+2){grid-column:span 3}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(12,58,45,.45)}
+.fcard .band{height:132px;background:var(--green);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px 22px}
+.fcard .band svg.bg{position:absolute;right:-10px;top:-10px;width:170px;height:170px;opacity:.18;color:#fff}
+.fcard .num{font-family:var(--h);font-weight:800;font-size:15px;color:var(--rose);position:relative}
+.fcard .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fcard h3{font-size:21px;font-weight:800}
+.fcard .tech{font-size:12px;font-weight:600;color:var(--green2);letter-spacing:.02em}
+.fcard p{margin:0;color:var(--mute);font-size:15px}
+.fcard .more{margin-top:auto;padding-top:8px;font-weight:600;color:var(--roseDeep)}
+.fcard .st{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:3px 10px}
+@media(max-width:960px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcard,.fcard:nth-child(-n+2){grid-column:span 1}}
+@media(max-width:620px){.feat{grid-template-columns:minmax(0,1fr)}}
+.shots{margin:22px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section class="cases" id="case-studies"><div class="wrap">
+<p class="kicker">Featured case studies</p>
+<h2 class="title">Five connected systems behind a two-farm export business</h2>
+<p class="intro">Each replaced paper, loose spreadsheets or manual forms. Open any one to see the challenge, the workflow, what I built and what changed.</p>
+<div class="feat" id="feat"></div>
+<p class="shots">These systems hold confidential company data, so screenshots are shared on request in a live walkthrough. For working code, see the <a href="https://github.com/Demwa23/ppe-stock-tracker">PPE Stock Tracker on GitHub</a>.</p>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;width:min(860px,calc(100% - 24px));max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(8,30,23,.7);backdrop-filter:blur(3px)}
+.dh{background:var(--green);color:#fff;padding:28px clamp(20px,4vw,36px) 26px;position:relative}
+.dh .tech{font-size:12px;font-weight:600;color:#a9c4b8;letter-spacing:.04em;margin-bottom:8px}
+.dh h3{font-size:clamp(24px,3.4vw,32px);font-weight:800;padding-right:48px}
+.dh .st{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#8a5a00;background:#fff1cc;border-radius:999px;padding:3px 10px}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.db{padding:26px clamp(20px,4vw,36px) 32px;display:grid;gap:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:16px;padding:18px 20px}
+.box h4,.db h4{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--green2)}
+.box p{margin:0;color:var(--mute);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.flow div{flex:1 1 130px;background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;position:relative}
+.flow div small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.flow div b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;margin-bottom:6px}
+.feats{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px 18px}
+.feats li{font-size:15px;color:var(--ink);padding-left:22px;position:relative}
+.feats li::before{content:"✓";position:absolute;left:0;color:var(--rose);font-weight:800}
+.impact{background:var(--roseSoft);border-radius:16px;padding:18px 20px}
+.impact ul{margin:0;padding-left:20px;color:#5c2030}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+</style>
+<dialog id="cs" aria-labelledby="csTitle"></dialog>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.sv{border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .15s}
+.sv:hover{border-color:var(--rose)}
+.sv .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--roseSoft);color:var(--roseDeep);margin-bottom:16px}
+.sv .ic svg{width:24px;height:24px}
+.sv h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.sv p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.sv small{display:block;font-size:13px;color:var(--green2);font-weight:600}
+.svcta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--mute)}
+</style>
+<section id="services"><div class="wrap">
+<p class="kicker">Services</p>
+<h2 class="title">How I help businesses and professionals</h2>
+<p class="intro">Available for consulting and freelance projects, remote or in Kenya. Every service below is something I already deliver.</p>
+<div class="svc" id="svc"></div>
+<div class="svcta"><a class="btn dark" href="#contact">Discuss a project</a><span>Tell me the problem; I'll suggest the simplest system that solves it.</span></div>
+</div></section>
+
+<style>
+.projects{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(12,58,45,.35)}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px}
+.ico svg{width:21px;height:21px}
+.ico.a{background:#e3f1ea;color:var(--green2)}.ico.r{background:var(--roseSoft);color:var(--roseDeep)}.ico.i{background:#e8eefc;color:#2a4fa8}
+.tagst{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tagst.live{background:#e3f1ea;color:#1d5c37}.tagst.prog{background:#fff1cc;color:#8a5a00}
+.card h3{font-size:19px;font-weight:800}
+.card .tag{font-size:13px;color:var(--mute);margin-top:-4px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:4px;font-weight:600;font-size:15px;color:var(--green2);text-decoration:none;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit;padding-left:0}
+.card .go:hover{color:var(--roseDeep)}
+</style>
+<section class="projects" id="projects"><div class="wrap">
+<p class="kicker">All projects</p>
+<h2 class="title">Everything I've built and analysed</h2>
+<p class="intro">Business apps, reports and dashboards, and IT work. Filter by type.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.skc{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.skc h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
+.skc h3 i{width:10px;height:10px;border-radius:3px;background:var(--rose)}
+.skc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skc li{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.skc .ev{margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.skc .ev b{color:var(--green2)}
+</style>
+<section id="skills"><div class="wrap">
+<p class="kicker">Technical expertise</p>
+<h2 class="title">Tools, with proof of use</h2>
+<p class="intro">Each group shows where I have actually applied it.</p>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.experience{background:var(--soft)}
+.tl{position:relative;max-width:900px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+.job::before{content:"";position:absolute;left:-31px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--rose)}
+.job.now::before{background:var(--rose)}
+.job .when{font-size:13px;font-weight:600;color:var(--rose)}
+.job h3{font-size:21px;font-weight:800;margin:4px 0 2px}
+.job .org{color:var(--green2);font-weight:600;font-size:15px;margin-bottom:8px}
+.job p{margin:0 0 8px;color:var(--mute)}
+.job ul{margin:0;padding-left:20px;color:var(--ink);font-size:15px}
+.job li{margin:3px 0}
+.edu{max-width:900px;margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.edu div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.edu b{display:block;font-size:13px;color:var(--rose);margin-bottom:4px}
+.edu h4{font-size:18px;font-weight:800}
+.edu span{color:var(--mute);font-size:15px}
+</style>
+<section class="experience" id="experience"><div class="wrap">
+<p class="kicker">Experience and education</p>
+<h2 class="title">Where I've worked</h2>
+<p class="intro">Data work across corporate operations, freelance consulting and international development.</p>
+<div class="tl" id="tl"></div>
+<div class="edu">
+<div><b>Education</b><h4>BSc Statistics</h4><span>Laikipia University</span></div>
+<div><b>Currently studying</b><h4>IT audit and cybersecurity</h4><span>Self-directed study</span></div>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,134,.26),transparent 65%);top:-240px;right:-160px}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact .kicker{color:#ffb3c0}
+.contact .title{color:#fff}
+.contact p.sub{color:#cfe0d8;font-size:18px;max-width:46ch;margin:0 0 28px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px}
+form.enq{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+form.enq h3{font-size:20px;font-weight:800}
+form.enq .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){form.enq .r2{grid-template-columns:minmax(0,1fr)}}
+form.enq label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+form.enq input,form.enq select,form.enq textarea{font:16px Inter,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:#fff;width:100%}
+form.enq textarea{min-height:110px;resize:vertical}
+form.enq .acts{display:flex;flex-wrap:wrap;gap:10px}
+form.enq .acts .btn{flex:1 1 180px;justify-content:center}
+form.enq .note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:14px;border:0;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:15}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop svg{width:22px;height:22px}
+footer{background:#082a20;color:#8fb0a3;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer .soc{display:flex;gap:8px}
+footer .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);color:#cfe0d8}
+footer .soc a:hover{background:var(--rose);color:#fff}
+footer .soc svg{width:20px;height:20px}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+<div>
+<p class="kicker">Contact</p>
+<h2 class="title">Let's work together</h2>
+<p class="sub">Hiring for a data role, or need a report, dashboard or business system built? Send a short enquiry and I'll get back to you.</p>
+<div class="row">
+<a class="btn rose" id="emailBtn" href="mailto:dmwangi829@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+<a class="btn white" href="https://wa.me/254702435111?text=Hi%20Denis%2C%20I%20saw%20your%20portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+<a class="btn line" href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
+</div>
+</div>
+<form class="enq" id="enq">
+<h3>Project or job enquiry</h3>
+<div class="r2">
+<label>Your name<input id="qName" name="qName" required autocomplete="name"></label>
+<label>Organisation<input id="qOrg" name="qOrg" autocomplete="organization"></label>
+</div>
+<label>I'm interested in
+<select id="qType" name="qType">
+<option>A data analyst role</option>
+<option>Business intelligence and dashboards</option>
+<option>Business automation</option>
+<option>A custom business application</option>
+<option>A website or online portfolio</option>
+<option>Data analytics or research</option>
+<option>Something else</option>
+</select></label>
+<label>Tell me a bit more<textarea id="qMsg" name="qMsg" required placeholder="What do you need, and by when?"></textarea></label>
+<div class="acts">
+<button class="btn rose" type="submit" value="wa">Send on WhatsApp</button>
+<button class="btn dark" type="submit" value="mail">Send by email</button>
+</div>
+<p class="note">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this site.</p>
+</form>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap">
+<span>© 2026 Denis Njeru · Data Analyst · Kenya</span>
+<div class="soc">
+<a href="https://www.linkedin.com/in/denis-njeru001" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+<a href="https://github.com/Demwa23" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg></a>
+<a href="https://wa.me/254702435111" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></a>
+<a href="mailto:dmwangi829@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={
+box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/>',
+truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+app:'<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M7 13h4M7 17h8"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+stat:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+};
+
+/* ---------- Case studies ---------- */
+const ROLE='Designed and built the whole system myself: worked out the requirements with the people who use it, designed the data structure, wrote the code, deployed it and maintain it.';
+const CS=[
+{id:'cold-room',ic:'box',t:'Cold Room Stock Management',tech:'WEB APPLICATION · JAVASCRIPT · GOOGLE SHEETS',
+sum:'Stock in, stock out and remaining stock across 120+ farm blocks, with history for any past date.',
+ch:'Flowers move into and out of the cold room every day from more than 120 farm blocks. Stock was hard to track accurately, and nobody could say what was in the cold room on a past date when a question came up.',
+so:'A web app where staff record stock received and issued by block, crop and variety, with searchable pickers built for 120+ blocks. A report shows current stock and rebuilds stock on hand for any past day, week or month.',
+flow:[['Harvest and grading','Stems arrive from the field'],['Stock in','Block, crop, variety, quantity'],['Cold room stock','Live balance per batch'],['Stock out','Issued to shipment'],['Reports','Current and historical stock']],
+feats:['Searchable pickers for 120+ blocks','Point-in-time stock history by day, week or month','Excel and PDF export','Reliable logins with sessions stored in a sheet','Locked writes so entries never collide','Same report design as the warm room app'],
+imp:['One trusted stock figure instead of several spreadsheets','Questions like "what did we hold last Tuesday?" answered in seconds','Both farms run their own copy of the same setup'],
+stack:['Google Sheets','JavaScript','HTML/CSS','Concurrency control']},
+{id:'qc',ic:'check',t:'QC Grading Traceability',tech:'WEB APPLICATION · SINGLE-PAGE APP · GOOGLE SHEETS',
+sum:'Every graded stem accounted for: passed stems traced to their destination, rejected stems to a reason.',
+ch:'Quality control needed a clear record of what passed and what was rejected, and management needed the weekly rejection rate against the 5% target without technical jargon.',
+so:'A single-page app (login and app in one page, avoiding redirect problems) that records QC results. Passed stems are linked to where they were shipped; rejected stems are linked only to a rejection reason. Weekly reports run Monday to Sunday.',
+flow:[['Graded stems','From the grading hall'],['QC check','Lengths and quality'],['Passed','Shipped to a destination'],['Rejected','Rejection reason recorded'],['Weekly report','Rate against the 5% target']],
+feats:['Clear split between passed and rejected stems','Rejection rate reported against the 5% target','Monday–Sunday weekly trends','Plain-language wording for non-technical readers','Single-page design for reliable loading'],
+imp:['Rejections traceable to a cause, so problems can be fixed at the source','Weekly quality discussed against one agreed target'],
+stack:['Google Sheets','JavaScript','HTML/CSS']},
+{id:'master-plan',ic:'cal',t:'Crop Activity Master Plan',tech:'WEB APPLICATION · PLANNING · GOOGLE SHEETS',
+sum:'Replaced an Excel Gantt chart with a week-by-week crop planning system for every block and variety.',
+ch:'Crop planning lived in a large Excel Gantt chart that was hard to update, hard to share and impossible to audit against what teams actually did.',
+so:'A 19-file planning app where each block and variety has its own crop cycle, area and planting dates. Activities are planned per farm week on a 52-week, Monday–Sunday calendar, and each team is audited against what was planned for it.',
+flow:[['Blocks and varieties','Area and planting dates'],['Crop cycles','Per variety, per block'],['Weekly plan','Activities by farm week'],['Team views','Each team sees its work'],['Weekly audit','Done vs. planned']],
+feats:['Per-variety crop cycles with their own area','52-week farm calendar, week 1 containing 1 January','Week-by-week activity planning','Weekly audit per team against the plan','Custom visual design with icons'],
+imp:['Retired the Excel Gantt system','Teams audited against the plan, not just what they chose to record'],
+stack:['Google Sheets','JavaScript','HTML/CSS','SVG']},
+{id:'fleet',ic:'truck',t:'Fleet Management System',tech:'WEB APPLICATION · ROLE-BASED ACCESS · GOOGLE SHEETS',
+sum:'Vehicle logs, fuel stock, maintenance and a weekly fuel report in one system with audited corrections.',
+ch:'Vehicle trips, diesel and petrol stock, and maintenance were tracked separately by hand, so fuel use per vehicle and driver was hard to check.',
+so:'One app for daily vehicle logs, fuel stock, maintenance and inventory, with three roles (System Admin, Admin, Data Entry Clerk). A weekly report shows each vehicle\'s driver, distance, fuel drawn and consumption rate.',
+flow:[['Daily log','Vehicle, driver, distance'],['Fuel drawn','From diesel or petrol stock'],['Maintenance','Service and parts'],['Weekly fuel report','Rate per vehicle'],['Audit trail','Approved corrections only']],
+feats:['Three user roles with different permissions','Diesel and petrol stock tracking','Weekly fuel consumption report','Fuel stock corrections limited to System Admin','Each correction records the director who authorised it'],
+imp:['Fuel use per vehicle and driver visible every week','Stock corrections can no longer happen without an approver on record'],
+stack:['Google Sheets','JavaScript','HTML/CSS']},
+{id:'sales',ic:'doc',prog:true,role:'Designing and building the whole system myself: requirements, data structure, document templates, code and email delivery. Currently in development.',t:'Sales, Packlists and Invoices',tech:'WEB APPLICATION · GOOGLE DRIVE · EMAIL',
+sum:'Sales traceability across markets for two companies, with packlists and invoices generated and emailed.',
+ch:'Sales across auction, direct and local markets were recorded by hand, and packlists and invoices were built manually in Excel for each order. Two related companies sell each other\'s flowers, which complicated reporting.',
+so:'A system that records every sale against its order number, generates packlists and invoices as PDFs in Google Drive, and emails them through the company mail system. Reports credit the farm that grew the flowers and read past shipment history directly.',
+flow:[['Order','Next order number from the order book'],['Sale recorded','Market, client, pricing'],['Documents','Packlist and invoice PDFs'],['Email','Sent to the client'],['Reports','Credited to the growing farm']],
+feats:['No sale can be saved without pricing','Packlist and invoice PDFs from saved sales','Documents emailed from the company mail system','Reads historical shipment sheets without importing them','Handles two companies selling each other\'s flowers'],
+imp:['In progress: designed to remove manual document preparation for every order'],
+stack:['Google Sheets','Google Drive','JavaScript','HTML/CSS']}
+];
+$('feat').innerHTML=CS.map((c,i)=>`<button class="fcard" type="button" data-cs="${i}">
+<span class="band">${svg(IC[c.ic]).replace('<svg','<svg class="bg"')}<span class="num">Case study 0${i+1}</span>${c.prog?'<span class="st">In progress</span>':''}</span>
+<span class="body"><span class="tech">${esc(c.tech)}</span><h3>${esc(c.t)}</h3><p>${esc(c.sum)}</p><span class="more">Read the case study →</span></span></button>`).join('');
+
+const dlg=$('cs');
+const openCS=i=>{const c=CS[i];
+dlg.innerHTML=`<div class="dh"><div class="tech">${esc(c.tech)}</div><h3 id="csTitle">${esc(c.t)}</h3>${c.prog?'<span class="st">In progress</span>':''}<button class="x" type="button" aria-label="Close" data-close>×</button></div>
+<div class="db">
+<div class="two"><div class="box"><h4>Before: the problem</h4><p>${esc(c.ch)}</p></div><div class="box"><h4>My solution</h4><p>${esc(c.so)}</p></div></div>
+<div class="box"><h4>My contribution</h4><p>${esc(c.role||ROLE)}</p></div>
+<div><h4>How it works</h4><div class="flow">${c.flow.map((f,k)=>`<div><b>${k+1}</b><br>${esc(f[0])}<small>${esc(f[1])}</small></div>`).join('')}</div></div>
+<div><h4>Key features</h4><ul class="feats">${c.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+<div class="impact"><h4>What changed</h4><ul>${c.imp.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+<div><h4>Technologies</h4><div class="chips">${c.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+<p class="note" style="margin:0;color:var(--mute);font-size:14px">Screenshots contain company data and are shown on request in a live walkthrough. <a href="#contact" data-close>Request a walkthrough</a></p>
+</div>`;
+if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+try{history.replaceState(null,'','#'+c.id)}catch(e){}
+};
+$('feat').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b)openCS(+b.dataset.cs)});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]')){dlg.close?dlg.close():dlg.removeAttribute('open')}});
+dlg.addEventListener('close',()=>{try{history.replaceState(null,'','#case-studies')}catch(e){}});
+const fromHash=()=>{const i=CS.findIndex(c=>'#'+c.id===location.hash);if(i>-1)openCS(i)};
+addEventListener('hashchange',fromHash);fromHash();
+
+/* ---------- Services ---------- */
+const SV=[
+['chart','Data analytics & business intelligence','Statistical analysis, forecasting, dashboards and management reports that put the key number in front of the right person, in plain language.','Weekly growers report · backlog dashboard · BSc Statistics'],
+['bolt','Business process automation','Automating repetitive processes, data capture and reporting so staff stop re-typing the same data and reports arrive on time.','Production tracker replaced a manual form; one-click Excel and PDF reports'],
+['app','Business application development','Internal information systems for stock, quality, planning, fleet and sales, with secure logins and audit trails, built on tools you already use.','12 apps in daily use across two farms'],
+['web','Websites & portfolios','Modern, mobile-friendly websites for businesses, and online portfolios for job seekers, professionals and freelancers, with contact buttons, CV download and everything set up and online for you.','This website, designed and built by me']
+];
+$('svc').innerHTML=SV.map(([i,t,d,e])=>`<div class="sv"><div class="ic">${svg(IC[i])}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><small>Proof: ${esc(e)}</small></div>`).join('');
+
+/* ---------- All projects ---------- */
+const CAT={'Business apps':['a','app'],'Reports & dashboards':['r','chart'],'Analytics & IT':['i','cog']};
+const P=[
+{c:'Business apps',t:'Cold room stock management',g:'Web application · Google Sheets',p:'Stock in and out across 120+ blocks, with point-in-time stock history and Excel/PDF export.',cs:'cold-room'},
+{c:'Business apps',t:'Warm room stock management',g:'Web application · data modelling',p:'Every movement tracked against a 7-part batch key, with caching for speed.'},
+{c:'Business apps',t:'QC grading traceability',g:'Web application · single-page app',p:'Passed stems traced to a destination, rejected stems to a reason, rated against the 5% target.',cs:'qc'},
+{c:'Business apps',t:'Crop activity master plan',g:'Web application · planning',p:'Replaced an Excel Gantt chart with week-by-week crop planning and team audits.',cs:'master-plan'},
+{c:'Business apps',t:'Daily production tracker',g:'Web application · reporting',p:'Replaced a manual Google Form; summary and block-by-block labour reports.'},
+{c:'Business apps',t:'Fleet management',g:'Web application · role-based access',p:'Vehicle logs, fuel stock, maintenance and a weekly fuel report with audited corrections.',cs:'fleet'},
+{c:'Business apps',t:'PPE management',g:'Web application · inventory',p:'PPE tracked by condition, with tagged items followed to the person holding them.',gh:'https://github.com/Demwa23/ppe-stock-tracker'},
+{c:'Business apps',t:'Agricultural scouting system',g:'Web application',p:'Field scouting findings captured in one place and reported on.'},
+{c:'Business apps',t:'Bouquet monitoring',g:'Web application · traceability',p:'Receiving confirmation on the existing bouquet sheet without changing its columns.'},
+{c:'Business apps',t:'Daily irrigation suction report',g:'Web application · reporting',p:'Actual vs. target EC per crop stage, shown as colour ratings, with Excel download.'},
+{c:'Business apps',t:'Crop management system',g:'Web application · dashboard',p:'Crop projections and field rejects by unit, block, crop and variety, with a daily dashboard.'},
+{c:'Business apps',t:'Employee scorecard portal',g:'Web application',p:'An employee portal for tracking performance scorecards.'},
+{c:'Business apps',prog:true,t:'Sales, packlists and invoices',g:'Web application · Google Drive · email',p:'Sales for two companies with packlist and invoice PDFs emailed to clients.',cs:'sales'},
+{c:'Reports & dashboards',t:'Weekly growers report',g:'Excel · INDEX/MATCH · conditional formatting',p:'Dashboard with red/amber/green status, top three rejection causes per crop and an action plan.'},
+{c:'Reports & dashboards',t:'Shipment and availability analysis',g:'Excel · SUMIFS · charts',p:'Crop × market × year summaries with heat maps, and combined availability across two farms.'},
+{c:'Reports & dashboards',t:'Grading backlog dashboard',g:'Google Sheets · QUERY · SUMPRODUCT',p:'Live view of harvested stems still waiting to be graded, by crop.'},
+{c:'Analytics & IT',t:'Yield and market price prediction',g:'Python · R · regression',p:'Prediction models for yields and market prices.'},
+{c:'Analytics & IT',t:'Company Wi-Fi network administration',g:'UniFi OS Server · networking',p:'Self-hosted UniFi OS Server managing the company Wi-Fi networks.'}
+];
+const cats=['All',...Object.keys(CAT)];
+const draw=cat=>{
+$('cards').innerHTML=P.filter(x=>cat==='All'||x.c===cat).map(x=>{const[k,ic]=CAT[x.c];
+const st=x.c==='Business apps'?(x.prog?'<span class="tagst prog">In progress</span>':'<span class="tagst live">In use</span>'):'';
+const link=x.cs?`<button class="go" type="button" data-open="${esc(x.cs)}">Read the case study →</button>`:x.gh?`<a class="go" href="${esc(x.gh)}">View code on GitHub →</a>`:'';
+return `<article class="card"><div class="top"><span class="ico ${k}">${svg(IC[ic])}</span>${st}</div><h3>${esc(x.t)}</h3><div class="tag">${esc(x.g)}</div><p>${esc(x.p)}</p>${link}</article>`}).join('');
+$('filters').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} · ${c==='All'?P.length:P.filter(x=>x.c===c).length}</button>`).join('');
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openCS(CS.findIndex(c=>c.id===b.dataset.open))});
+draw('All');
+
+/* ---------- Skills with evidence ---------- */
+const S=[
+['Analysis',['Python (pandas)','R','SPSS','Stata','SQL','Statistics','Forecasting'],'Rejection analysis against the 5% target; yield and price models'],
+['Reporting',['Power BI','Advanced Excel','PivotTables & PivotCharts','Slicers','SUMIFS & INDEX/MATCH','Conditional formatting','Google Sheets'],'Weekly growers report, shipment analysis, backlog dashboard'],
+['Automation & apps',['Web application development','Process automation','JavaScript','HTML/CSS','Google Sheets & Drive'],'12 business apps in daily use, 1 in progress'],
+['Systems & IT',['Role-based access','Secure logins','Network administration (UniFi)'],'Hashed-password logins and locked writes in every app; company Wi-Fi'],
+['Domain',['Flower export','Agricultural operations','Quality control','Development programmes'],'SandPro Growers; ACDI/VOCA Feed the Future LMS']
+];
+$('sk').innerHTML=S.map(([h,l,e])=>`<div class="skc"><h3><i></i>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="ev"><b>Used in:</b> ${esc(e)}</p></div>`).join('');
+
+/* ---------- Experience ---------- */
+const J=[
+['Current','Senior Data Analyst','SandPro Growers Ltd','Lead analytics and build the business systems for a two-farm flower exporter.',
+['Built 12 custom business web applications now in daily use, with a 13th (sales and invoicing) in progress','Replaced an Excel Gantt chart with a week-by-week crop master plan and team audits','Replaced a manual Google Form with a purpose-built daily production tracker','Write the weekly reports management uses, in plain language against agreed targets','Administer the company Wi-Fi network on a self-hosted UniFi OS Server']],
+['Ongoing','Freelance Data Consultant and AI Evaluator','Independent · Handshake AI','Analysis projects for clients, plus evaluating and annotating AI model output.',[]],
+['Earlier','Data Clerk','ACDI/VOCA · Feed the Future Kenya Livestock Market Systems','Managed programme data for a USAID-funded programme strengthening livestock markets, cooperatives, water access and county-level planning across Garissa, Isiolo, Marsabit, Samburu, Turkana and Wajir.',[]]
+];
+$('tl').innerHTML=J.map(([w,t,o,d,a],i)=>`<div class="job${i===0?' now':''}"><div class="when">${esc(w)}</div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p>${a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
+
+/* ---------- Menu, back to top, toast ---------- */
+const links=$('links'),mb=$('menuBtn');
+mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const tt=$('totop');
+addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>700),{passive:true});
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const toast=$('toast');let tm;
+const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),2800)};
+const EMAIL='dmwangi829@gmail.com';
+$('emailBtn').addEventListener('click',()=>{try{navigator.clipboard.writeText(EMAIL).then(()=>show('Email address copied to your clipboard'),()=>{})}catch(e){}});
+
+/* ---------- Enquiry form: opens WhatsApp or email with the message filled in ---------- */
+$('enq').addEventListener('submit',e=>{
+e.preventDefault();
+const via=e.submitter&&e.submitter.value||'wa';
+const n=$('qName').value.trim(),o=$('qOrg').value.trim(),t=$('qType').value,m=$('qMsg').value.trim();
+const text=`Hi Denis, I'm ${n}${o?' from '+o:''}. I'm interested in: ${t}.\n\n${m}`;
+const url=via==='mail'
+?`mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: '+t)}&body=${encodeURIComponent(text)}`
+:`https://wa.me/254702435111?text=${encodeURIComponent(text)}`;
+const a=document.createElement('a');a.href=url;if(via==='wa')a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+show(via==='mail'?'Opening your email app…':'Opening WhatsApp…');
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
