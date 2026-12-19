@@ -385,46 +385,46 @@ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3
 /* ---------- Case studies ---------- */
 const ROLE='Designed and built the whole system myself: worked out the requirements with the people who use it, designed the data structure, wrote the code, deployed it and maintain it.';
 const CS=[
-{id:'cold-room',ic:'box',t:'Cold Room Stock Management',tech:'GOOGLE APPS SCRIPT · JAVASCRIPT · GOOGLE SHEETS',
+{id:'cold-room',ic:'box',t:'Cold Room Stock Management',tech:'WEB APPLICATION · JAVASCRIPT · GOOGLE SHEETS',
 sum:'Stock in, stock out and remaining stock across 120+ farm blocks, with history for any past date.',
 ch:'Flowers move into and out of the cold room every day from more than 120 farm blocks. Stock was hard to track accurately, and nobody could say what was in the cold room on a past date when a question came up.',
 so:'A web app where staff record stock received and issued by block, crop and variety, with searchable pickers built for 120+ blocks. A report shows current stock and rebuilds stock on hand for any past day, week or month.',
 flow:[['Harvest and grading','Stems arrive from the field'],['Stock in','Block, crop, variety, quantity'],['Cold room stock','Live balance per batch'],['Stock out','Issued to shipment'],['Reports','Current and historical stock']],
 feats:['Searchable pickers for 120+ blocks','Point-in-time stock history by day, week or month','Excel and PDF export','Reliable logins with sessions stored in a sheet','Locked writes so entries never collide','Same report design as the warm room app'],
 imp:['One trusted stock figure instead of several spreadsheets','Questions like "what did we hold last Tuesday?" answered in seconds','Both farms run their own copy of the same setup'],
-stack:['Google Apps Script','Google Sheets','JavaScript','HTML/CSS','LockService']},
-{id:'qc',ic:'check',t:'QC Grading Traceability',tech:'GOOGLE APPS SCRIPT · SINGLE-PAGE APP · GOOGLE SHEETS',
+stack:['Google Sheets','JavaScript','HTML/CSS','Concurrency control']},
+{id:'qc',ic:'check',t:'QC Grading Traceability',tech:'WEB APPLICATION · SINGLE-PAGE APP · GOOGLE SHEETS',
 sum:'Every graded stem accounted for: passed stems traced to their destination, rejected stems to a reason.',
 ch:'Quality control needed a clear record of what passed and what was rejected, and management needed the weekly rejection rate against the 5% target without technical jargon.',
 so:'A single-page app (login and app in one page, avoiding redirect problems) that records QC results. Passed stems are linked to where they were shipped; rejected stems are linked only to a rejection reason. Weekly reports run Monday to Sunday.',
 flow:[['Graded stems','From the grading hall'],['QC check','Lengths and quality'],['Passed','Shipped to a destination'],['Rejected','Rejection reason recorded'],['Weekly report','Rate against the 5% target']],
 feats:['Clear split between passed and rejected stems','Rejection rate reported against the 5% target','Monday–Sunday weekly trends','Plain-language wording for non-technical readers','Single-page design for reliable loading'],
 imp:['Rejections traceable to a cause, so problems can be fixed at the source','Weekly quality discussed against one agreed target'],
-stack:['Google Apps Script','Google Sheets','JavaScript','HTML/CSS']},
-{id:'master-plan',ic:'cal',t:'Crop Activity Master Plan',tech:'GOOGLE APPS SCRIPT · PLANNING · GOOGLE SHEETS',
+stack:['Google Sheets','JavaScript','HTML/CSS']},
+{id:'master-plan',ic:'cal',t:'Crop Activity Master Plan',tech:'WEB APPLICATION · PLANNING · GOOGLE SHEETS',
 sum:'Replaced an Excel Gantt chart with a week-by-week crop planning system for every block and variety.',
 ch:'Crop planning lived in a large Excel Gantt chart that was hard to update, hard to share and impossible to audit against what teams actually did.',
 so:'A 19-file planning app where each block and variety has its own crop cycle, area and planting dates. Activities are planned per farm week on a 52-week, Monday–Sunday calendar, and each team is audited against what was planned for it.',
 flow:[['Blocks and varieties','Area and planting dates'],['Crop cycles','Per variety, per block'],['Weekly plan','Activities by farm week'],['Team views','Each team sees its work'],['Weekly audit','Done vs. planned']],
 feats:['Per-variety crop cycles with their own area','52-week farm calendar, week 1 containing 1 January','Week-by-week activity planning','Weekly audit per team against the plan','Custom visual design with icons'],
 imp:['Retired the Excel Gantt system','Teams audited against the plan, not just what they chose to record'],
-stack:['Google Apps Script','Google Sheets','JavaScript','HTML/CSS','SVG']},
-{id:'fleet',ic:'truck',t:'Fleet Management System',tech:'GOOGLE APPS SCRIPT · ROLE-BASED ACCESS · GOOGLE SHEETS',
+stack:['Google Sheets','JavaScript','HTML/CSS','SVG']},
+{id:'fleet',ic:'truck',t:'Fleet Management System',tech:'WEB APPLICATION · ROLE-BASED ACCESS · GOOGLE SHEETS',
 sum:'Vehicle logs, fuel stock, maintenance and a weekly fuel report in one system with audited corrections.',
 ch:'Vehicle trips, diesel and petrol stock, and maintenance were tracked separately by hand, so fuel use per vehicle and driver was hard to check.',
 so:'One app for daily vehicle logs, fuel stock, maintenance and inventory, with three roles (System Admin, Admin, Data Entry Clerk). A weekly report shows each vehicle\'s driver, distance, fuel drawn and consumption rate.',
 flow:[['Daily log','Vehicle, driver, distance'],['Fuel drawn','From diesel or petrol stock'],['Maintenance','Service and parts'],['Weekly fuel report','Rate per vehicle'],['Audit trail','Approved corrections only']],
 feats:['Three user roles with different permissions','Diesel and petrol stock tracking','Weekly fuel consumption report','Fuel stock corrections limited to System Admin','Each correction records the director who authorised it'],
 imp:['Fuel use per vehicle and driver visible every week','Stock corrections can no longer happen without an approver on record'],
-stack:['Google Apps Script','Google Sheets','JavaScript','HTML/CSS']},
-{id:'sales',ic:'doc',prog:true,role:'Designing and building the whole system myself: requirements, data structure, document templates, code and email delivery. Currently in development.',t:'Sales, Packlists and Invoices',tech:'GOOGLE APPS SCRIPT · GOOGLE DRIVE · EMAIL',
+stack:['Google Sheets','JavaScript','HTML/CSS']},
+{id:'sales',ic:'doc',prog:true,role:'Designing and building the whole system myself: requirements, data structure, document templates, code and email delivery. Currently in development.',t:'Sales, Packlists and Invoices',tech:'WEB APPLICATION · GOOGLE DRIVE · EMAIL',
 sum:'Sales traceability across markets for two companies, with packlists and invoices generated and emailed.',
 ch:'Sales across auction, direct and local markets were recorded by hand, and packlists and invoices were built manually in Excel for each order. Two related companies sell each other\'s flowers, which complicated reporting.',
 so:'A system that records every sale against its order number, generates packlists and invoices as PDFs in Google Drive, and emails them through the company mail system. Reports credit the farm that grew the flowers and read past shipment history directly.',
 flow:[['Order','Next order number from the order book'],['Sale recorded','Market, client, pricing'],['Documents','Packlist and invoice PDFs'],['Email','Sent to the client'],['Reports','Credited to the growing farm']],
 feats:['No sale can be saved without pricing','Packlist and invoice PDFs from saved sales','Documents emailed from the company mail system','Reads historical shipment sheets without importing them','Handles two companies selling each other\'s flowers'],
 imp:['In progress: designed to remove manual document preparation for every order'],
-stack:['Google Apps Script','Google Sheets','Google Drive','JavaScript','HTML/CSS']}
+stack:['Google Sheets','Google Drive','JavaScript','HTML/CSS']}
 ];
 $('feat').innerHTML=CS.map((c,i)=>`<button class="fcard" type="button" data-cs="${i}">
 <span class="band">${svg(IC[c.ic]).replace('<svg','<svg class="bg"')}<span class="num">Case study 0${i+1}</span>${c.prog?'<span class="st">In progress</span>':''}</span>
@@ -463,19 +463,19 @@ $('svc').innerHTML=SV.map(([i,t,d,e])=>`<div class="sv"><div class="ic">${svg(IC
 /* ---------- All projects ---------- */
 const CAT={'Business apps':['a','app'],'Reports & dashboards':['r','chart'],'Analytics & IT':['i','cog']};
 const P=[
-{c:'Business apps',t:'Cold room stock management',g:'Google Apps Script · Google Sheets',p:'Stock in and out across 120+ blocks, with point-in-time stock history and Excel/PDF export.',cs:'cold-room'},
-{c:'Business apps',t:'Warm room stock management',g:'Google Apps Script · data modelling',p:'Every movement tracked against a 7-part batch key, with caching for speed.'},
-{c:'Business apps',t:'QC grading traceability',g:'Google Apps Script · single-page app',p:'Passed stems traced to a destination, rejected stems to a reason, rated against the 5% target.',cs:'qc'},
-{c:'Business apps',t:'Crop activity master plan',g:'Google Apps Script · planning',p:'Replaced an Excel Gantt chart with week-by-week crop planning and team audits.',cs:'master-plan'},
-{c:'Business apps',t:'Daily production tracker',g:'Google Apps Script · reporting',p:'Replaced a manual Google Form; summary and block-by-block labour reports.'},
-{c:'Business apps',t:'Fleet management',g:'Google Apps Script · role-based access',p:'Vehicle logs, fuel stock, maintenance and a weekly fuel report with audited corrections.',cs:'fleet'},
-{c:'Business apps',t:'PPE management',g:'Google Apps Script · inventory',p:'PPE tracked by condition, with tagged items followed to the person holding them.',gh:'https://github.com/Demwa23/ppe-stock-tracker'},
-{c:'Business apps',t:'Agricultural scouting system',g:'Google Apps Script',p:'Field scouting findings captured in one place and reported on.'},
-{c:'Business apps',t:'Bouquet monitoring',g:'Google Apps Script · traceability',p:'Receiving confirmation on the existing bouquet sheet without changing its columns.'},
-{c:'Business apps',t:'Daily irrigation suction report',g:'Google Apps Script · reporting',p:'Actual vs. target EC per crop stage, shown as colour ratings, with Excel download.'},
-{c:'Business apps',t:'Crop management system',g:'Google Apps Script · dashboard',p:'Crop projections and field rejects by unit, block, crop and variety, with a daily dashboard.'},
-{c:'Business apps',t:'Employee scorecard portal',g:'Google Apps Script',p:'An employee portal for tracking performance scorecards.'},
-{c:'Business apps',prog:true,t:'Sales, packlists and invoices',g:'Google Apps Script · Google Drive · email',p:'Sales for two companies with packlist and invoice PDFs emailed to clients.',cs:'sales'},
+{c:'Business apps',t:'Cold room stock management',g:'Web application · Google Sheets',p:'Stock in and out across 120+ blocks, with point-in-time stock history and Excel/PDF export.',cs:'cold-room'},
+{c:'Business apps',t:'Warm room stock management',g:'Web application · data modelling',p:'Every movement tracked against a 7-part batch key, with caching for speed.'},
+{c:'Business apps',t:'QC grading traceability',g:'Web application · single-page app',p:'Passed stems traced to a destination, rejected stems to a reason, rated against the 5% target.',cs:'qc'},
+{c:'Business apps',t:'Crop activity master plan',g:'Web application · planning',p:'Replaced an Excel Gantt chart with week-by-week crop planning and team audits.',cs:'master-plan'},
+{c:'Business apps',t:'Daily production tracker',g:'Web application · reporting',p:'Replaced a manual Google Form; summary and block-by-block labour reports.'},
+{c:'Business apps',t:'Fleet management',g:'Web application · role-based access',p:'Vehicle logs, fuel stock, maintenance and a weekly fuel report with audited corrections.',cs:'fleet'},
+{c:'Business apps',t:'PPE management',g:'Web application · inventory',p:'PPE tracked by condition, with tagged items followed to the person holding them.',gh:'https://github.com/Demwa23/ppe-stock-tracker'},
+{c:'Business apps',t:'Agricultural scouting system',g:'Web application',p:'Field scouting findings captured in one place and reported on.'},
+{c:'Business apps',t:'Bouquet monitoring',g:'Web application · traceability',p:'Receiving confirmation on the existing bouquet sheet without changing its columns.'},
+{c:'Business apps',t:'Daily irrigation suction report',g:'Web application · reporting',p:'Actual vs. target EC per crop stage, shown as colour ratings, with Excel download.'},
+{c:'Business apps',t:'Crop management system',g:'Web application · dashboard',p:'Crop projections and field rejects by unit, block, crop and variety, with a daily dashboard.'},
+{c:'Business apps',t:'Employee scorecard portal',g:'Web application',p:'An employee portal for tracking performance scorecards.'},
+{c:'Business apps',prog:true,t:'Sales, packlists and invoices',g:'Web application · Google Drive · email',p:'Sales for two companies with packlist and invoice PDFs emailed to clients.',cs:'sales'},
 {c:'Reports & dashboards',t:'Weekly growers report',g:'Excel · INDEX/MATCH · conditional formatting',p:'Dashboard with red/amber/green status, top three rejection causes per crop and an action plan.'},
 {c:'Reports & dashboards',t:'Shipment and availability analysis',g:'Excel · SUMIFS · charts',p:'Crop × market × year summaries with heat maps, and combined availability across two farms.'},
 {c:'Reports & dashboards',t:'Grading backlog dashboard',g:'Google Sheets · QUERY · SUMPRODUCT',p:'Live view of harvested stems still waiting to be graded, by crop.'},
@@ -497,8 +497,8 @@ draw('All');
 /* ---------- Skills with evidence ---------- */
 const S=[
 ['Analysis',['Python (pandas)','R','SQL','Statistics','Forecasting'],'Rejection analysis against the 5% target; yield and price models'],
-['Reporting',['Power BI','Advanced Excel','Google Sheets','Looker Studio'],'Weekly growers report, shipment analysis, backlog dashboard'],
-['Automation & apps',['Google Apps Script','JavaScript','HTML/CSS','Google Drive'],'12 business apps in daily use, 1 in progress'],
+['Reporting',['Power BI','Tableau','Advanced Excel','PivotTables & PivotCharts','Slicers','SUMIFS & INDEX/MATCH','Conditional formatting','Google Sheets'],'Weekly growers report, shipment analysis, backlog dashboard'],
+['Automation & apps',['Web application development','Process automation','JavaScript','HTML/CSS','Google Sheets & Drive'],'12 business apps in daily use, 1 in progress'],
 ['Systems & IT',['Role-based access','Secure logins','Network administration (UniFi)'],'Hashed-password logins and locked writes in every app; company Wi-Fi'],
 ['Domain',['Flower export','Agricultural operations','Quality control','Development programmes'],'SandPro Growers; ACDI/VOCA Feed the Future LMS']
 ];
@@ -507,7 +507,7 @@ $('sk').innerHTML=S.map(([h,l,e])=>`<div class="skc"><h3><i></i>${esc(h)}</h3><u
 /* ---------- Experience ---------- */
 const J=[
 ['Current','Senior Data Analyst','SandPro Growers Ltd','Lead analytics and build the business systems for a two-farm flower exporter.',
-['Built 12 Google Apps Script business apps now in daily use, with a 13th (sales and invoicing) in progress','Replaced an Excel Gantt chart with a week-by-week crop master plan and team audits','Replaced a manual Google Form with a purpose-built daily production tracker','Write the weekly reports management uses, in plain language against agreed targets','Administer the company Wi-Fi network on a self-hosted UniFi OS Server']],
+['Built 12 custom business web applications now in daily use, with a 13th (sales and invoicing) in progress','Replaced an Excel Gantt chart with a week-by-week crop master plan and team audits','Replaced a manual Google Form with a purpose-built daily production tracker','Write the weekly reports management uses, in plain language against agreed targets','Administer the company Wi-Fi network on a self-hosted UniFi OS Server']],
 ['Ongoing','Freelance Data Consultant and AI Evaluator','Independent · Handshake AI','Analysis projects for clients, plus evaluating and annotating AI model output.',[]],
 ['Earlier','Data Clerk','ACDI/VOCA · Feed the Future Kenya Livestock Market Systems','Managed programme data for a USAID-funded programme strengthening livestock markets, cooperatives, water access and county-level planning across Garissa, Isiolo, Marsabit, Samburu, Turkana and Wajir.',[]]
 ];
