@@ -6,7 +6,7 @@
 <title>Denis Njeru — Data Analyst portfolio</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a data analyst and business systems builder. Visitors open detailed project case studies with workflow diagrams, read the services offered to businesses, browse skills and work history, and send an enquiry by WhatsApp or email. Deep green design with rose flower accents. Also called a resume site, consultant website or CV page.">
 <meta name="description" content="Denis Njeru — Data Analyst in Kenya. Dashboards, reporting, forecasting and custom Google Apps Script business systems.">
-<meta property="og:title" content="Denis Njeru — Data Analyst & Business Systems Builder">
+<meta property="og:title" content="Denis Njeru — Data Analyst · Business Intelligence · Business Systems Developer">
 <meta property="og:description" content="Case studies of real business systems: stock control, quality traceability, crop planning, fleet and sales.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demwa23.github.io/">
@@ -83,8 +83,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 <div>
 <span class="badge"><b></b>Open to roles and consulting projects</span>
 <h1>Denis Njeru</h1>
-<p class="tagline">Data Analyst. Business Systems Builder. Problem Solver.</p>
-<p class="lead">I turn operational data into decisions, and build the custom systems businesses use to capture it: stock control, quality traceability, planning, fleet and sales.</p>
+<p class="tagline">Data Analyst · Business Intelligence · Business Systems Developer</p>
+<p class="lead">I analyse business operations, automate processes and develop information systems that help organisations make better decisions.</p>
 <div class="cta">
 <a class="btn rose" href="#case-studies">View case studies</a>
 <a class="btn line" href="#contact">Work with me</a>
@@ -192,7 +192,7 @@ dialog::backdrop{background:rgba(8,30,23,.7);backdrop-filter:blur(3px)}
 <dialog id="cs" aria-labelledby="csTitle"></dialog>
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .sv{border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .15s}
 .sv:hover{border-color:var(--rose)}
 .sv .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--roseSoft);color:var(--roseDeep);margin-bottom:16px}
@@ -204,8 +204,8 @@ dialog::backdrop{background:rgba(8,30,23,.7);backdrop-filter:blur(3px)}
 </style>
 <section id="services"><div class="wrap">
 <p class="kicker">Services</p>
-<h2 class="title">How I help businesses</h2>
-<p class="intro">Available for consulting and freelance projects, remote or in Kenya. Every service below is something I already do in a working business.</p>
+<h2 class="title">Three ways I help businesses</h2>
+<p class="intro">Available for consulting and freelance projects, remote or in Kenya. Each pillar is something I already do in a working business.</p>
 <div class="svc" id="svc"></div>
 <div class="svcta"><a class="btn dark" href="#contact">Discuss a project</a><span>Tell me the problem; I'll suggest the simplest system that solves it.</span></div>
 </div></section>
@@ -381,6 +381,7 @@ stat:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'
 };
 
 /* ---------- Case studies ---------- */
+const ROLE='Designed and built the whole system myself: worked out the requirements with the people who use it, designed the data structure, wrote the code, deployed it and maintain it.';
 const CS=[
 {id:'cold-room',ic:'box',t:'Cold Room Stock Management',tech:'GOOGLE APPS SCRIPT · JAVASCRIPT · GOOGLE SHEETS',
 sum:'Stock in, stock out and remaining stock across 120+ farm blocks, with history for any past date.',
@@ -414,7 +415,7 @@ flow:[['Daily log','Vehicle, driver, distance'],['Fuel drawn','From diesel or pe
 feats:['Three user roles with different permissions','Diesel and petrol stock tracking','Weekly fuel consumption report','Fuel stock corrections limited to System Admin','Each correction records the director who authorised it'],
 imp:['Fuel use per vehicle and driver visible every week','Stock corrections can no longer happen without an approver on record'],
 stack:['Google Apps Script','Google Sheets','JavaScript','HTML/CSS']},
-{id:'sales',ic:'doc',prog:true,t:'Sales, Packlists and Invoices',tech:'GOOGLE APPS SCRIPT · GOOGLE DRIVE · EMAIL',
+{id:'sales',ic:'doc',prog:true,role:'Designing and building the whole system myself: requirements, data structure, document templates, code and email delivery. Currently in development.',t:'Sales, Packlists and Invoices',tech:'GOOGLE APPS SCRIPT · GOOGLE DRIVE · EMAIL',
 sum:'Sales traceability across markets for two companies, with packlists and invoices generated and emailed.',
 ch:'Sales across auction, direct and local markets were recorded by hand, and packlists and invoices were built manually in Excel for each order. Two related companies sell each other\'s flowers, which complicated reporting.',
 so:'A system that records every sale against its order number, generates packlists and invoices as PDFs in Google Drive, and emails them through the company mail system. Reports credit the farm that grew the flowers and read past shipment history directly.',
@@ -431,7 +432,8 @@ const dlg=$('cs');
 const openCS=i=>{const c=CS[i];
 dlg.innerHTML=`<div class="dh"><div class="tech">${esc(c.tech)}</div><h3 id="csTitle">${esc(c.t)}</h3>${c.prog?'<span class="st">In progress</span>':''}<button class="x" type="button" aria-label="Close" data-close>×</button></div>
 <div class="db">
-<div class="two"><div class="box"><h4>The challenge</h4><p>${esc(c.ch)}</p></div><div class="box"><h4>My solution</h4><p>${esc(c.so)}</p></div></div>
+<div class="two"><div class="box"><h4>Before: the problem</h4><p>${esc(c.ch)}</p></div><div class="box"><h4>My solution</h4><p>${esc(c.so)}</p></div></div>
+<div class="box"><h4>My contribution</h4><p>${esc(c.role||ROLE)}</p></div>
 <div><h4>How it works</h4><div class="flow">${c.flow.map((f,k)=>`<div><b>${k+1}</b><br>${esc(f[0])}<small>${esc(f[1])}</small></div>`).join('')}</div></div>
 <div><h4>Key features</h4><ul class="feats">${c.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
 <div class="impact"><h4>What changed</h4><ul>${c.imp.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
@@ -449,10 +451,9 @@ addEventListener('hashchange',fromHash);fromHash();
 
 /* ---------- Services ---------- */
 const SV=[
-['chart','Business intelligence','Dashboards, reporting and decision-support tools that put the key number in front of the right person.','Weekly growers report · backlog dashboard'],
-['bolt','Business automation','Automating repetitive processes and reports so staff stop re-typing the same data.','Production tracker replaced a manual form'],
-['app','Custom business applications','Internal management systems for stock, quality, planning, fleet, sales and HR, built on tools you already use.','12 apps in daily use'],
-['stat','Data analytics','Statistical analysis, forecasting and research, explained in plain language.','BSc Statistics · yield and price models']
+['chart','Data analytics & business intelligence','Statistical analysis, forecasting, dashboards and management reports that put the key number in front of the right person, in plain language.','Weekly growers report · backlog dashboard · BSc Statistics'],
+['bolt','Business process automation','Automating repetitive processes, data capture and reporting so staff stop re-typing the same data and reports arrive on time.','Production tracker replaced a manual form; one-click Excel and PDF reports'],
+['app','Business application development','Internal information systems for stock, quality, planning, fleet and sales, with secure logins and audit trails, built on tools you already use.','12 apps in daily use across two farms']
 ];
 $('svc').innerHTML=SV.map(([i,t,d,e])=>`<div class="sv"><div class="ic">${svg(IC[i])}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><small>Proof: ${esc(e)}</small></div>`).join('');
 
