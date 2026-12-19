@@ -46,6 +46,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .links{display:flex;align-items:center;gap:2px}
 .links a{color:#cfe0d8;text-decoration:none;padding:10px 12px;white-space:nowrap;font-size:15px;font-weight:500;border-radius:8px}
 .links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.links a.active{color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 -3px 0 var(--rose)}
+.links a.cta.active{background:#fff;color:var(--green);box-shadow:none}
 .links a.cta{background:var(--rose);color:#fff;margin-left:6px}
 .menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
 .menu svg{width:22px;height:22px}
@@ -512,6 +514,16 @@ const J=[
 ['Earlier','Data Clerk','ACDI/VOCA · Feed the Future Kenya Livestock Market Systems','Managed programme data for a USAID-funded programme strengthening livestock markets, cooperatives, water access and county-level planning across Garissa, Isiolo, Marsabit, Samburu, Turkana and Wajir.',[]]
 ];
 $('tl').innerHTML=J.map(([w,t,o,d,a],i)=>`<div class="job${i===0?' now':''}"><div class="when">${esc(w)}</div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p>${a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
+
+/* ---------- Highlight the menu link for the section on screen ---------- */
+const navLinks=[...document.querySelectorAll('#links a[href^="#"]')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const setActive=id=>navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+const spy=()=>{const y=scrollY+innerHeight*.35;let cur='';for(const sec of secs){if(sec.offsetTop<=y)cur=sec.id}
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';setActive(cur)};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+navLinks.forEach(a=>a.addEventListener('click',()=>setActive(a.getAttribute('href').slice(1))));
+spy();
 
 /* ---------- Menu, back to top, toast ---------- */
 const links=$('links'),mb=$('menuBtn');
